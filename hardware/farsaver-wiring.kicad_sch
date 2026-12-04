@@ -1,0 +1,1268 @@
+(kicad_sch
+	(version 20250114)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "6ded1e38-61cf-4fcb-8820-4f37baeb769b")
+	(paper "A3")
+	(title_block
+		(title "FarSaver smart manhole monitoring node")
+		(date "2026-12-04")
+		(rev "1.0")
+		(company "FarSaver")
+		(comment 1 "Smart manhole monitoring node")
+	)
+	(lib_symbols)
+	(rectangle
+		(start 8 8)
+		(end 412 289)
+		(stroke (width 0.4) (type solid) (color 120 140 165 1))
+		(fill (type color) (color 255 255 255 1))
+		(uuid "a2a9eec7-3713-48e5-9414-83eab613e66c")
+	)
+	(text "FarSaver smart manhole monitoring node"
+		(exclude_from_sim no)
+		(at 16 18 0)
+		(effects
+			(font (size 3.0 3.0) (color 28 42 62 1) (bold yes))
+			(justify left)
+		)
+		(uuid "5e0ae4e9-60c0-4353-aefc-965a431d1708")
+	)
+	(text "Wiring schematic for ESP32 DevKit V1, sensors and SIM800L"
+		(exclude_from_sim no)
+		(at 16 26 0)
+		(effects
+			(font (size 1.6 1.6) (color 91 108 132 1))
+			(justify left)
+		)
+		(uuid "b297575e-bd5e-4a98-91ae-f56c607aa264")
+	)
+	(text "Rev 1.0"
+		(exclude_from_sim no)
+		(at 404 18 0)
+		(effects
+			(font (size 1.6 1.6) (color 91 108 132 1))
+			(justify right)
+		)
+		(uuid "e38245a2-9d6c-4eac-a772-42ab67f6bfae")
+	)
+	(text "2026"
+		(exclude_from_sim no)
+		(at 404 26 0)
+		(effects
+			(font (size 1.3 1.3) (color 91 108 132 1))
+			(justify right)
+		)
+		(uuid "b49b08d3-7801-44dc-973f-6ef74ef16df5")
+	)
+	(text "SENSORS"
+		(exclude_from_sim no)
+		(at 16 37 0)
+		(effects
+			(font (size 1.3 1.3) (color 91 108 132 1) (bold yes))
+			(justify left)
+		)
+		(uuid "50b0ae95-2257-4ba0-ad80-30b9688577e5")
+	)
+	(text "CONTROLLER"
+		(exclude_from_sim no)
+		(at 190 37 0)
+		(effects
+			(font (size 1.3 1.3) (color 91 108 132 1) (bold yes))
+			(justify left)
+		)
+		(uuid "227d3087-35dc-4b30-b518-aecded72f1c1")
+	)
+	(text "OUTPUTS"
+		(exclude_from_sim no)
+		(at 330 37 0)
+		(effects
+			(font (size 1.3 1.3) (color 91 108 132 1) (bold yes))
+			(justify left)
+		)
+		(uuid "a78a3ad4-4e8c-467f-b5fa-6067c833ea0c")
+	)
+	(rectangle
+		(start 28 48)
+		(end 118 82)
+		(stroke (width 0.25) (type solid) (color 44 82 128 1))
+		(fill (type color) (color 242 247 253 1))
+		(uuid "a8d66937-86c2-477d-9ae6-7377261f7548")
+	)
+	(text "MQ-2 gas sensor"
+		(exclude_from_sim no)
+		(at 34 55 0)
+		(effects
+			(font (size 1.9 1.9) (color 28 42 62 1) (bold yes))
+			(justify left)
+		)
+		(uuid "07ae4dbc-e4da-4f69-b15c-c9c468183b9b")
+	)
+	(text "Analog gas output"
+		(exclude_from_sim no)
+		(at 34 61 0)
+		(effects
+			(font (size 1.15 1.15) (color 91 108 132 1))
+			(justify left)
+		)
+		(uuid "221f3a83-54ff-4a96-81a2-ae1ab075317e")
+	)
+	(text "VCC"
+		(exclude_from_sim no)
+		(at 114 56 0)
+		(effects
+			(font (size 1.25 1.25) (color 28 42 62 1))
+			(justify right)
+		)
+		(uuid "72c16ae9-4666-4d4e-b7a0-b6826edfefce")
+	)
+	(wire
+		(pts (xy 118 56) (xy 136 56))
+		(stroke (width 0.28) (type default) (color 198 44 44 1))
+		(uuid "ee69afb8-e3ae-4c21-bada-dd87b2106ad5")
+	)
+	(text "5V"
+		(exclude_from_sim no)
+		(at 138 56 0)
+		(effects
+			(font (size 1.2 1.2) (color 198 44 44 1))
+			(justify left)
+		)
+		(uuid "8e9cbed7-7187-4a46-b3f0-f88d581b84ec")
+	)
+	(text "AOUT"
+		(exclude_from_sim no)
+		(at 114 66 0)
+		(effects
+			(font (size 1.25 1.25) (color 28 42 62 1))
+			(justify right)
+		)
+		(uuid "aa6fe9d4-a22d-4303-8bd3-61f2bb78e5ae")
+	)
+	(wire
+		(pts (xy 118 66) (xy 190 66))
+		(stroke (width 0.28) (type default) (color 0 130 72 1))
+		(uuid "040d33fd-cabc-40e7-9c1a-1391b56e68e2")
+	)
+	(text "GAS_AO"
+		(exclude_from_sim no)
+		(at 150 63.3 0)
+		(effects
+			(font (size 1.2 1.2) (color 0 130 72 1))
+			(justify left)
+		)
+		(uuid "289b8cc9-6bb5-4caf-9c91-c4c5b00e4e56")
+	)
+	(text "GND"
+		(exclude_from_sim no)
+		(at 114 76 0)
+		(effects
+			(font (size 1.25 1.25) (color 28 42 62 1))
+			(justify right)
+		)
+		(uuid "db62f855-972c-4522-bc29-3aec951d27be")
+	)
+	(wire
+		(pts (xy 118 76) (xy 136 76))
+		(stroke (width 0.28) (type default) (color 42 42 42 1))
+		(uuid "17ef651b-fdcf-4537-b969-c86865d1a776")
+	)
+	(text "GND"
+		(exclude_from_sim no)
+		(at 138 76 0)
+		(effects
+			(font (size 1.2 1.2) (color 42 42 42 1))
+			(justify left)
+		)
+		(uuid "47b8e00d-b987-40f0-9219-7b4a047a3ea2")
+	)
+	(rectangle
+		(start 28 90)
+		(end 118 128)
+		(stroke (width 0.25) (type solid) (color 44 82 128 1))
+		(fill (type color) (color 242 247 253 1))
+		(uuid "41e76e24-3332-4df5-a81a-82de96927ea9")
+	)
+	(text "HC-SR04 ultrasonic"
+		(exclude_from_sim no)
+		(at 34 97 0)
+		(effects
+			(font (size 1.9 1.9) (color 28 42 62 1) (bold yes))
+			(justify left)
+		)
+		(uuid "9138e2bc-403e-45d6-8751-e654f8e9cfcf")
+	)
+	(text "Water level by distance"
+		(exclude_from_sim no)
+		(at 34 103 0)
+		(effects
+			(font (size 1.15 1.15) (color 91 108 132 1))
+			(justify left)
+		)
+		(uuid "887e4ef5-3dda-4dc0-958d-0d5f2e592a9c")
+	)
+	(text "VCC"
+		(exclude_from_sim no)
+		(at 114 99 0)
+		(effects
+			(font (size 1.25 1.25) (color 28 42 62 1))
+			(justify right)
+		)
+		(uuid "dd6f9a1c-ecb9-44a2-a1e1-bcfce5182e6a")
+	)
+	(wire
+		(pts (xy 118 99) (xy 136 99))
+		(stroke (width 0.28) (type default) (color 198 44 44 1))
+		(uuid "baa6b0a1-a079-485a-8650-7beeaceca836")
+	)
+	(text "5V"
+		(exclude_from_sim no)
+		(at 138 99 0)
+		(effects
+			(font (size 1.2 1.2) (color 198 44 44 1))
+			(justify left)
+		)
+		(uuid "2d8fd229-5694-4c2c-939b-8beff7a109a5")
+	)
+	(text "TRIG"
+		(exclude_from_sim no)
+		(at 114 109 0)
+		(effects
+			(font (size 1.25 1.25) (color 28 42 62 1))
+			(justify right)
+		)
+		(uuid "df7f448b-4a75-44a6-9a6e-7815c4391461")
+	)
+	(wire
+		(pts (xy 118 109) (xy 190 109))
+		(stroke (width 0.28) (type default) (color 0 130 72 1))
+		(uuid "3848952a-47ca-4e70-a602-544130cc8ca4")
+	)
+	(text "TRIG"
+		(exclude_from_sim no)
+		(at 150 106.3 0)
+		(effects
+			(font (size 1.2 1.2) (color 0 130 72 1))
+			(justify left)
+		)
+		(uuid "df3087c3-0897-4408-a350-cce4b5c740d1")
+	)
+	(text "ECHO"
+		(exclude_from_sim no)
+		(at 114 119 0)
+		(effects
+			(font (size 1.25 1.25) (color 28 42 62 1))
+			(justify right)
+		)
+		(uuid "dc76f0cd-58d4-49c2-b389-51c59aa426ca")
+	)
+	(wire
+		(pts (xy 118 119) (xy 190 119))
+		(stroke (width 0.28) (type default) (color 0 130 72 1))
+		(uuid "8dfd75ac-3cee-4c0f-ba96-d7aac9d9363a")
+	)
+	(text "ECHO"
+		(exclude_from_sim no)
+		(at 150 116.3 0)
+		(effects
+			(font (size 1.2 1.2) (color 0 130 72 1))
+			(justify left)
+		)
+		(uuid "36323617-be74-475b-901f-8ab7c1f194ce")
+	)
+	(text "GND"
+		(exclude_from_sim no)
+		(at 114 126 0)
+		(effects
+			(font (size 1.25 1.25) (color 28 42 62 1))
+			(justify right)
+		)
+		(uuid "321607ff-c7d5-41ac-bb31-a4b73c114594")
+	)
+	(wire
+		(pts (xy 118 126) (xy 136 126))
+		(stroke (width 0.28) (type default) (color 42 42 42 1))
+		(uuid "cd53eac9-20b3-4ecf-8e59-7c23b1b3db4a")
+	)
+	(text "GND"
+		(exclude_from_sim no)
+		(at 138 126 0)
+		(effects
+			(font (size 1.2 1.2) (color 42 42 42 1))
+			(justify left)
+		)
+		(uuid "cb3f5bc4-ec80-4e99-b936-e6d8f0b704bf")
+	)
+	(rectangle
+		(start 28 136)
+		(end 118 160)
+		(stroke (width 0.25) (type solid) (color 44 82 128 1))
+		(fill (type color) (color 242 247 253 1))
+		(uuid "d1e7b4b9-7145-44d1-922d-795c58083bf3")
+	)
+	(text "Tilt switch"
+		(exclude_from_sim no)
+		(at 34 143 0)
+		(effects
+			(font (size 1.9 1.9) (color 28 42 62 1) (bold yes))
+			(justify left)
+		)
+		(uuid "9a24bda1-d179-44b7-89b9-a29a434d11df")
+	)
+	(text "Cover position"
+		(exclude_from_sim no)
+		(at 34 149 0)
+		(effects
+			(font (size 1.15 1.15) (color 91 108 132 1))
+			(justify left)
+		)
+		(uuid "3ca08c89-7087-4d36-b213-395d0f4e1568")
+	)
+	(text "VCC"
+		(exclude_from_sim no)
+		(at 114 145 0)
+		(effects
+			(font (size 1.25 1.25) (color 28 42 62 1))
+			(justify right)
+		)
+		(uuid "1edca05f-b709-4384-8391-8eb0a102e582")
+	)
+	(wire
+		(pts (xy 118 145) (xy 136 145))
+		(stroke (width 0.28) (type default) (color 219 132 18 1))
+		(uuid "60bf756f-8320-455f-9a51-40924217ab3d")
+	)
+	(text "3V3"
+		(exclude_from_sim no)
+		(at 138 145 0)
+		(effects
+			(font (size 1.2 1.2) (color 219 132 18 1))
+			(justify left)
+		)
+		(uuid "ec07f06c-26f6-4ac1-a5b0-9ac55d6f6933")
+	)
+	(text "OUT"
+		(exclude_from_sim no)
+		(at 114 152 0)
+		(effects
+			(font (size 1.25 1.25) (color 28 42 62 1))
+			(justify right)
+		)
+		(uuid "134dcba6-6270-422c-8d38-f0fd8527fdc8")
+	)
+	(wire
+		(pts (xy 118 152) (xy 190 152))
+		(stroke (width 0.28) (type default) (color 0 130 72 1))
+		(uuid "8f4ea7c4-1ecf-492a-bcb8-8e3261083ec9")
+	)
+	(text "TILT"
+		(exclude_from_sim no)
+		(at 150 149.3 0)
+		(effects
+			(font (size 1.2 1.2) (color 0 130 72 1))
+			(justify left)
+		)
+		(uuid "d4b4805f-93ff-4ead-9985-4d13d8041bc0")
+	)
+	(text "GND"
+		(exclude_from_sim no)
+		(at 114 158 0)
+		(effects
+			(font (size 1.25 1.25) (color 28 42 62 1))
+			(justify right)
+		)
+		(uuid "720274c3-bb00-41d8-a048-e2ff4c20fe92")
+	)
+	(wire
+		(pts (xy 118 158) (xy 136 158))
+		(stroke (width 0.28) (type default) (color 42 42 42 1))
+		(uuid "1f491287-4b93-408a-a4ef-3eadd99546b2")
+	)
+	(text "GND"
+		(exclude_from_sim no)
+		(at 138 158 0)
+		(effects
+			(font (size 1.2 1.2) (color 42 42 42 1))
+			(justify left)
+		)
+		(uuid "80059c94-c6df-4191-9492-0beef484d91f")
+	)
+	(rectangle
+		(start 28 166)
+		(end 118 190)
+		(stroke (width 0.25) (type solid) (color 44 82 128 1))
+		(fill (type color) (color 242 247 253 1))
+		(uuid "47fbec99-28d8-4cf0-a6d7-2a1fd21f96b0")
+	)
+	(text "IR obstacle sensor"
+		(exclude_from_sim no)
+		(at 34 173 0)
+		(effects
+			(font (size 1.9 1.9) (color 28 42 62 1) (bold yes))
+			(justify left)
+		)
+		(uuid "8ccacf4c-3d1c-4e1d-9723-f3110067c86e")
+	)
+	(text "Lid movement"
+		(exclude_from_sim no)
+		(at 34 179 0)
+		(effects
+			(font (size 1.15 1.15) (color 91 108 132 1))
+			(justify left)
+		)
+		(uuid "d3250585-94f6-4ce0-b3a8-f7acaaa1ea2b")
+	)
+	(text "VCC"
+		(exclude_from_sim no)
+		(at 114 175 0)
+		(effects
+			(font (size 1.25 1.25) (color 28 42 62 1))
+			(justify right)
+		)
+		(uuid "c92f8ce5-6ddb-4502-8839-a8caa8f27642")
+	)
+	(wire
+		(pts (xy 118 175) (xy 136 175))
+		(stroke (width 0.28) (type default) (color 219 132 18 1))
+		(uuid "feb16ff8-f921-43c6-a829-5d115c6d6553")
+	)
+	(text "3V3"
+		(exclude_from_sim no)
+		(at 138 175 0)
+		(effects
+			(font (size 1.2 1.2) (color 219 132 18 1))
+			(justify left)
+		)
+		(uuid "067833c4-103b-4e57-9f9c-acf847db55e2")
+	)
+	(text "OUT"
+		(exclude_from_sim no)
+		(at 114 182 0)
+		(effects
+			(font (size 1.25 1.25) (color 28 42 62 1))
+			(justify right)
+		)
+		(uuid "92fd603d-a42e-4eea-84da-cd690d2e43b3")
+	)
+	(wire
+		(pts (xy 118 182) (xy 190 182))
+		(stroke (width 0.28) (type default) (color 0 130 72 1))
+		(uuid "c4e6ced8-422e-4591-b187-6f36994eb2ed")
+	)
+	(text "IR"
+		(exclude_from_sim no)
+		(at 150 179.3 0)
+		(effects
+			(font (size 1.2 1.2) (color 0 130 72 1))
+			(justify left)
+		)
+		(uuid "d4593ce8-1ad6-499b-bb08-1bfb50e33fe0")
+	)
+	(text "GND"
+		(exclude_from_sim no)
+		(at 114 188 0)
+		(effects
+			(font (size 1.25 1.25) (color 28 42 62 1))
+			(justify right)
+		)
+		(uuid "2df75dfb-b66f-4029-bd90-cf406ce64798")
+	)
+	(wire
+		(pts (xy 118 188) (xy 136 188))
+		(stroke (width 0.28) (type default) (color 42 42 42 1))
+		(uuid "d49bb9dd-ec3f-4595-824a-858a252b2add")
+	)
+	(text "GND"
+		(exclude_from_sim no)
+		(at 138 188 0)
+		(effects
+			(font (size 1.2 1.2) (color 42 42 42 1))
+			(justify left)
+		)
+		(uuid "9eef3fac-cbed-443f-bc90-e7e6e843f628")
+	)
+	(rectangle
+		(start 28 196)
+		(end 118 222)
+		(stroke (width 0.25) (type solid) (color 44 82 128 1))
+		(fill (type color) (color 242 247 253 1))
+		(uuid "4b8c6ba4-1fb1-47f2-99fc-1616c9809050")
+	)
+	(text "DHT11 climate sensor"
+		(exclude_from_sim no)
+		(at 34 203 0)
+		(effects
+			(font (size 1.9 1.9) (color 28 42 62 1) (bold yes))
+			(justify left)
+		)
+		(uuid "4e3fb3e9-4223-4df9-86ee-d9ef2ba74097")
+	)
+	(text "Temperature and humidity"
+		(exclude_from_sim no)
+		(at 34 209 0)
+		(effects
+			(font (size 1.15 1.15) (color 91 108 132 1))
+			(justify left)
+		)
+		(uuid "00811a9c-537b-41ca-9842-109a141ea985")
+	)
+	(text "VCC"
+		(exclude_from_sim no)
+		(at 114 205 0)
+		(effects
+			(font (size 1.25 1.25) (color 28 42 62 1))
+			(justify right)
+		)
+		(uuid "4c8ecd75-8e5d-4f64-9346-9621ffdaf011")
+	)
+	(wire
+		(pts (xy 118 205) (xy 136 205))
+		(stroke (width 0.28) (type default) (color 219 132 18 1))
+		(uuid "8eb396e1-a8f6-4752-8fb4-8430507d2c05")
+	)
+	(text "3V3"
+		(exclude_from_sim no)
+		(at 138 205 0)
+		(effects
+			(font (size 1.2 1.2) (color 219 132 18 1))
+			(justify left)
+		)
+		(uuid "b7d88d7c-3642-4037-8ac7-ebeb6d035f1b")
+	)
+	(text "DATA"
+		(exclude_from_sim no)
+		(at 114 213 0)
+		(effects
+			(font (size 1.25 1.25) (color 28 42 62 1))
+			(justify right)
+		)
+		(uuid "38da6097-84a7-42fd-a382-cd461076635b")
+	)
+	(wire
+		(pts (xy 118 213) (xy 190 213))
+		(stroke (width 0.28) (type default) (color 0 130 72 1))
+		(uuid "7c291f6f-9bc7-4a24-a273-0f8915c0adcf")
+	)
+	(text "DHT_DATA"
+		(exclude_from_sim no)
+		(at 150 210.3 0)
+		(effects
+			(font (size 1.2 1.2) (color 0 130 72 1))
+			(justify left)
+		)
+		(uuid "725d974c-182c-47bd-9f26-1c7ad9fa2252")
+	)
+	(text "GND"
+		(exclude_from_sim no)
+		(at 114 219 0)
+		(effects
+			(font (size 1.25 1.25) (color 28 42 62 1))
+			(justify right)
+		)
+		(uuid "f82c1beb-b727-4fa9-a1cc-3c7ba84b8207")
+	)
+	(wire
+		(pts (xy 118 219) (xy 136 219))
+		(stroke (width 0.28) (type default) (color 42 42 42 1))
+		(uuid "5a8f4249-807c-4302-9480-4c3bd43d83d7")
+	)
+	(text "GND"
+		(exclude_from_sim no)
+		(at 138 219 0)
+		(effects
+			(font (size 1.2 1.2) (color 42 42 42 1))
+			(justify left)
+		)
+		(uuid "8d1b21a3-6d73-46e1-acec-c676397076a2")
+	)
+	(rectangle
+		(start 190 42)
+		(end 285 232)
+		(stroke (width 0.45) (type solid) (color 16 113 145 1))
+		(fill (type color) (color 226 246 250 1))
+		(uuid "8f2f660e-9011-47ee-8cdd-722b1b2e2c6c")
+	)
+	(text "ESP32 DevKit V1"
+		(exclude_from_sim no)
+		(at 198 51 0)
+		(effects
+			(font (size 2.1 2.1) (color 28 42 62 1) (bold yes))
+			(justify left)
+		)
+		(uuid "2b4ac8aa-0259-4428-9fd2-1ec167e9dd8e")
+	)
+	(text "3.3V logic, Wi-Fi built in"
+		(exclude_from_sim no)
+		(at 198 58 0)
+		(effects
+			(font (size 1.15 1.15) (color 91 108 132 1))
+			(justify left)
+		)
+		(uuid "8aee8b94-9a2a-44ca-96bf-6ed756378aa2")
+	)
+	(text "GPIO34"
+		(exclude_from_sim no)
+		(at 196 66 0)
+		(effects
+			(font (size 1.35 1.35) (color 28 42 62 1) (bold yes))
+			(justify left)
+		)
+		(uuid "74e184f8-3056-4985-bab4-a4902cfb2ae0")
+	)
+	(text "ADC input"
+		(exclude_from_sim no)
+		(at 240 66 0)
+		(effects
+			(font (size 1.05 1.05) (color 91 108 132 1))
+			(justify right)
+		)
+		(uuid "2ee50b43-79f9-4465-bb89-9ecc86140b2f")
+	)
+	(wire
+		(pts (xy 180 66) (xy 190 66))
+		(stroke (width 0.28) (type default) (color 0 130 72 1))
+		(uuid "f5ad095b-3c53-4007-9b27-cd59890bde62")
+	)
+	(text "GPIO18"
+		(exclude_from_sim no)
+		(at 196 109 0)
+		(effects
+			(font (size 1.35 1.35) (color 28 42 62 1) (bold yes))
+			(justify left)
+		)
+		(uuid "c875794e-f13f-42b2-8c57-e94583a6833d")
+	)
+	(text "TRIG out"
+		(exclude_from_sim no)
+		(at 240 109 0)
+		(effects
+			(font (size 1.05 1.05) (color 91 108 132 1))
+			(justify right)
+		)
+		(uuid "d81e9577-34cd-46c1-82d3-2059a90eae1e")
+	)
+	(wire
+		(pts (xy 180 109) (xy 190 109))
+		(stroke (width 0.28) (type default) (color 0 130 72 1))
+		(uuid "9289152a-854d-438d-b398-337b6155382c")
+	)
+	(text "GPIO19"
+		(exclude_from_sim no)
+		(at 196 119 0)
+		(effects
+			(font (size 1.35 1.35) (color 28 42 62 1) (bold yes))
+			(justify left)
+		)
+		(uuid "1c182d66-05f6-465c-a85a-6100928f2020")
+	)
+	(text "ECHO in"
+		(exclude_from_sim no)
+		(at 240 119 0)
+		(effects
+			(font (size 1.05 1.05) (color 91 108 132 1))
+			(justify right)
+		)
+		(uuid "6f523825-f340-493e-b0ab-78b94bc4bcb3")
+	)
+	(wire
+		(pts (xy 180 119) (xy 190 119))
+		(stroke (width 0.28) (type default) (color 0 130 72 1))
+		(uuid "3fd20368-beb6-411d-8081-6ec3f08dae3d")
+	)
+	(text "GPIO26"
+		(exclude_from_sim no)
+		(at 196 152 0)
+		(effects
+			(font (size 1.35 1.35) (color 28 42 62 1) (bold yes))
+			(justify left)
+		)
+		(uuid "9ef89ccc-dd48-4e47-b20e-f66b1e71c698")
+	)
+	(text "Tilt in"
+		(exclude_from_sim no)
+		(at 240 152 0)
+		(effects
+			(font (size 1.05 1.05) (color 91 108 132 1))
+			(justify right)
+		)
+		(uuid "566687c7-0ec2-4e71-bed8-808af4f52d93")
+	)
+	(wire
+		(pts (xy 180 152) (xy 190 152))
+		(stroke (width 0.28) (type default) (color 0 130 72 1))
+		(uuid "ea204464-2367-4d06-9c27-2465ab0d4889")
+	)
+	(text "GPIO27"
+		(exclude_from_sim no)
+		(at 196 182 0)
+		(effects
+			(font (size 1.35 1.35) (color 28 42 62 1) (bold yes))
+			(justify left)
+		)
+		(uuid "c2c7d6be-27ab-4dba-93ac-0b5c7e8fb677")
+	)
+	(text "IR in"
+		(exclude_from_sim no)
+		(at 240 182 0)
+		(effects
+			(font (size 1.05 1.05) (color 91 108 132 1))
+			(justify right)
+		)
+		(uuid "5c7a2e66-a7ee-467b-803d-513645dbcd43")
+	)
+	(wire
+		(pts (xy 180 182) (xy 190 182))
+		(stroke (width 0.28) (type default) (color 0 130 72 1))
+		(uuid "e59f6974-c155-40c3-ba4b-3da2d9013f53")
+	)
+	(text "GPIO25"
+		(exclude_from_sim no)
+		(at 196 213 0)
+		(effects
+			(font (size 1.35 1.35) (color 28 42 62 1) (bold yes))
+			(justify left)
+		)
+		(uuid "d8b050f9-bac9-4fed-8feb-dae69a843c72")
+	)
+	(text "DHT data"
+		(exclude_from_sim no)
+		(at 240 213 0)
+		(effects
+			(font (size 1.05 1.05) (color 91 108 132 1))
+			(justify right)
+		)
+		(uuid "34bc3a23-dc6c-4a9b-a6ef-45b43bc754f8")
+	)
+	(wire
+		(pts (xy 180 213) (xy 190 213))
+		(stroke (width 0.28) (type default) (color 0 130 72 1))
+		(uuid "7445c44f-53c4-49ae-b3a0-855512186426")
+	)
+	(text "GPIO16"
+		(exclude_from_sim no)
+		(at 279 100 0)
+		(effects
+			(font (size 1.35 1.35) (color 28 42 62 1) (bold yes))
+			(justify right)
+		)
+		(uuid "cb1c58d3-f93a-4ec0-847a-c912f75fcc78")
+	)
+	(text "SIM TX in"
+		(exclude_from_sim no)
+		(at 198 100 0)
+		(effects
+			(font (size 1.05 1.05) (color 91 108 132 1))
+			(justify left)
+		)
+		(uuid "0e2c98e9-6daa-4ff8-8f13-f4d0020e033d")
+	)
+	(wire
+		(pts (xy 285 100) (xy 330 100))
+		(stroke (width 0.28) (type default) (color 0 130 72 1))
+		(uuid "bf6bd81f-3edc-458c-80d1-e4ec1be98a3e")
+	)
+	(text "GPIO17"
+		(exclude_from_sim no)
+		(at 279 115 0)
+		(effects
+			(font (size 1.35 1.35) (color 28 42 62 1) (bold yes))
+			(justify right)
+		)
+		(uuid "d31bc787-8f94-4506-8c41-1f63d12d9ff4")
+	)
+	(text "SIM RX out"
+		(exclude_from_sim no)
+		(at 198 115 0)
+		(effects
+			(font (size 1.05 1.05) (color 91 108 132 1))
+			(justify left)
+		)
+		(uuid "616ac3df-7e56-43ea-a375-6cc0cddd822a")
+	)
+	(wire
+		(pts (xy 285 115) (xy 330 115))
+		(stroke (width 0.28) (type default) (color 0 130 72 1))
+		(uuid "8133b7e2-add1-4249-9f17-218b07b376c1")
+	)
+	(text "GPIO15"
+		(exclude_from_sim no)
+		(at 279 166 0)
+		(effects
+			(font (size 1.35 1.35) (color 28 42 62 1) (bold yes))
+			(justify right)
+		)
+		(uuid "937d5ca3-f582-48d8-8a9e-414ca8c4d9cc")
+	)
+	(text "Buzzer out"
+		(exclude_from_sim no)
+		(at 198 166 0)
+		(effects
+			(font (size 1.05 1.05) (color 91 108 132 1))
+			(justify left)
+		)
+		(uuid "51aea22c-4787-499e-a5a2-dfe73e5aad5a")
+	)
+	(wire
+		(pts (xy 285 166) (xy 345 166))
+		(stroke (width 0.28) (type default) (color 0 130 72 1))
+		(uuid "736bcb70-3baa-4ce5-adba-c8afd1846776")
+	)
+	(text "GND"
+		(exclude_from_sim no)
+		(at 279 176 0)
+		(effects
+			(font (size 1.35 1.35) (color 28 42 62 1) (bold yes))
+			(justify right)
+		)
+		(uuid "4fe44227-6600-4b04-8fac-2f9e86c58d81")
+	)
+	(text "Ground"
+		(exclude_from_sim no)
+		(at 198 176 0)
+		(effects
+			(font (size 1.05 1.05) (color 91 108 132 1))
+			(justify left)
+		)
+		(uuid "dc99daf7-37ad-466f-b74c-799b86454b1b")
+	)
+	(wire
+		(pts (xy 285 176) (xy 345 176))
+		(stroke (width 0.28) (type default) (color 42 42 42 1))
+		(uuid "05f38354-e0b6-43dc-b649-9492a108ee11")
+	)
+	(text "5V"
+		(exclude_from_sim no)
+		(at 203 224 0)
+		(effects
+			(font (size 1.3 1.3) (color 28 42 62 1) (bold yes))
+			(justify right)
+		)
+		(uuid "b0296e9b-e2a0-4c7a-86d9-6720d7f4a376")
+	)
+	(text "3V3"
+		(exclude_from_sim no)
+		(at 228 224 0)
+		(effects
+			(font (size 1.3 1.3) (color 28 42 62 1) (bold yes))
+			(justify right)
+		)
+		(uuid "e3d0fb66-cb22-4cfb-a20a-a71210e10fde")
+	)
+	(text "GND"
+		(exclude_from_sim no)
+		(at 252 224 0)
+		(effects
+			(font (size 1.3 1.3) (color 28 42 62 1) (bold yes))
+			(justify right)
+		)
+		(uuid "9ab274eb-8991-4597-86b0-c4b20fd1292a")
+	)
+	(wire
+		(pts (xy 205 232) (xy 205 244))
+		(stroke (width 0.28) (type default) (color 198 44 44 1))
+		(uuid "62428ce8-ab41-4c8e-9f5d-4176d9bf8188")
+	)
+	(wire
+		(pts (xy 230 232) (xy 230 244))
+		(stroke (width 0.28) (type default) (color 219 132 18 1))
+		(uuid "a01ecf70-468b-4d5d-8aa8-5b7adb8ba73d")
+	)
+	(wire
+		(pts (xy 255 232) (xy 255 244))
+		(stroke (width 0.28) (type default) (color 42 42 42 1))
+		(uuid "91d97ddb-d4af-4fcc-b45c-96279323773c")
+	)
+	(text "5V"
+		(exclude_from_sim no)
+		(at 199 249 0)
+		(effects
+			(font (size 1.2 1.2) (color 198 44 44 1))
+			(justify left)
+		)
+		(uuid "ef0daec5-a5f3-4590-b453-7865b50df901")
+	)
+	(text "3V3"
+		(exclude_from_sim no)
+		(at 224 249 0)
+		(effects
+			(font (size 1.2 1.2) (color 219 132 18 1))
+			(justify left)
+		)
+		(uuid "6c14eb2d-86a7-4330-82ce-712532ffb497")
+	)
+	(text "GND"
+		(exclude_from_sim no)
+		(at 249 249 0)
+		(effects
+			(font (size 1.2 1.2) (color 42 42 42 1))
+			(justify left)
+		)
+		(uuid "6726ccb6-f328-4c19-a133-f29af92eea65")
+	)
+	(rectangle
+		(start 330 62)
+		(end 408 142)
+		(stroke (width 0.4) (type solid) (color 118 68 168 1))
+		(fill (type color) (color 246 240 252 1))
+		(uuid "6efc4706-52fe-413e-9b2c-27552f3baf3f")
+	)
+	(text "SIM800L GSM module"
+		(exclude_from_sim no)
+		(at 336 70 0)
+		(effects
+			(font (size 1.8 1.8) (color 28 42 62 1) (bold yes))
+			(justify left)
+		)
+		(uuid "74af207d-a528-408b-82a7-16f7143eb806")
+	)
+	(text "SMS alerts"
+		(exclude_from_sim no)
+		(at 336 77 0)
+		(effects
+			(font (size 1.1 1.1) (color 91 108 132 1))
+			(justify left)
+		)
+		(uuid "ad5adf3a-bcd8-47a9-bf07-74f79a983546")
+	)
+	(text "VCC"
+		(exclude_from_sim no)
+		(at 336 85 0)
+		(effects
+			(font (size 1.3 1.3) (color 28 42 62 1))
+			(justify left)
+		)
+		(uuid "a17c88a8-3bba-44bd-bf32-b5a0024b0271")
+	)
+	(wire
+		(pts (xy 330 85) (xy 312 85))
+		(stroke (width 0.28) (type default) (color 198 44 44 1))
+		(uuid "d9775115-bbfd-47ea-89b9-6cf9fab7f76b")
+	)
+	(text "4V"
+		(exclude_from_sim no)
+		(at 310 85 0)
+		(effects
+			(font (size 1.2 1.2) (color 198 44 44 1))
+			(justify right)
+		)
+		(uuid "07ffac13-b004-4c5f-a6e8-fcbdbab7b45e")
+	)
+	(text "GND"
+		(exclude_from_sim no)
+		(at 336 93 0)
+		(effects
+			(font (size 1.3 1.3) (color 28 42 62 1))
+			(justify left)
+		)
+		(uuid "b4fb266d-efc4-4ee3-985d-d9e2997f3e4e")
+	)
+	(wire
+		(pts (xy 330 93) (xy 312 93))
+		(stroke (width 0.28) (type default) (color 42 42 42 1))
+		(uuid "1c7a8ddd-ba96-4195-9bc4-bed946ba8a7f")
+	)
+	(text "GND"
+		(exclude_from_sim no)
+		(at 310 93 0)
+		(effects
+			(font (size 1.2 1.2) (color 42 42 42 1))
+			(justify right)
+		)
+		(uuid "33472f1a-00a2-4a6b-a8d4-803da5bb0f62")
+	)
+	(text "TX"
+		(exclude_from_sim no)
+		(at 336 100 0)
+		(effects
+			(font (size 1.3 1.3) (color 28 42 62 1))
+			(justify left)
+		)
+		(uuid "a61c9af5-c1e2-4684-b591-7b67d28eab17")
+	)
+	(wire
+		(pts (xy 330 100) (xy 285 100))
+		(stroke (width 0.28) (type default) (color 0 130 72 1))
+		(uuid "52512809-b209-4ba4-8ecd-6d376d82225b")
+	)
+	(text "RX"
+		(exclude_from_sim no)
+		(at 336 115 0)
+		(effects
+			(font (size 1.3 1.3) (color 28 42 62 1))
+			(justify left)
+		)
+		(uuid "7aff0766-f27c-42a5-9452-a9c3002c289e")
+	)
+	(wire
+		(pts (xy 330 115) (xy 285 115))
+		(stroke (width 0.28) (type default) (color 0 130 72 1))
+		(uuid "75949b62-368c-46de-9532-5ea72328ef1c")
+	)
+	(text "RX needs a 1k / 2k divider"
+		(exclude_from_sim no)
+		(at 330 149 0)
+		(effects
+			(font (size 1.0 1.0) (color 190 154 70 1))
+			(justify left)
+		)
+		(uuid "166a265d-7b43-411f-9344-f44b3ca0c02c")
+	)
+	(rectangle
+		(start 345 152)
+		(end 408 184)
+		(stroke (width 0.25) (type solid) (color 44 82 128 1))
+		(fill (type color) (color 242 247 253 1))
+		(uuid "30719b20-6c4c-49d3-aab6-e3685a3f781a")
+	)
+	(text "Buzzer"
+		(exclude_from_sim no)
+		(at 351 160 0)
+		(effects
+			(font (size 1.7 1.7) (color 28 42 62 1) (bold yes))
+			(justify left)
+		)
+		(uuid "0dd1e6c8-e789-4b07-83c6-228b7ab04986")
+	)
+	(text "Local warning"
+		(exclude_from_sim no)
+		(at 351 167 0)
+		(effects
+			(font (size 1.05 1.05) (color 91 108 132 1))
+			(justify left)
+		)
+		(uuid "a7065aa4-105d-402b-b250-9d7009e67849")
+	)
+	(text "+"
+		(exclude_from_sim no)
+		(at 398 166 0)
+		(effects
+			(font (size 1.6 1.6) (color 28 42 62 1) (bold yes))
+			(justify right)
+		)
+		(uuid "fe72f576-34d5-40a9-98d3-4fe6889a743a")
+	)
+	(text "-"
+		(exclude_from_sim no)
+		(at 398 176 0)
+		(effects
+			(font (size 1.6 1.6) (color 28 42 62 1) (bold yes))
+			(justify right)
+		)
+		(uuid "b2a248b7-aa4b-4ecc-be62-d081d804ce38")
+	)
+	(text "GND"
+		(exclude_from_sim no)
+		(at 339 176 0)
+		(effects
+			(font (size 1.1 1.1) (color 42 42 42 1))
+			(justify right)
+		)
+		(uuid "177106e1-a6d5-4397-b72f-dcc30ce416b5")
+	)
+	(wire
+		(pts (xy 345 176) (xy 330 176))
+		(stroke (width 0.28) (type default) (color 42 42 42 1))
+		(uuid "1321adea-c067-4faf-b329-2fb485a609f5")
+	)
+	(rectangle
+		(start 330 196)
+		(end 408 225)
+		(stroke (width 0.25) (type solid) (color 38 112 200 1))
+		(fill (type color) (color 236 245 255 1))
+		(uuid "cc6ecac9-2837-46f5-81f6-1ef36c20bcd4")
+	)
+	(text "Wi-Fi dashboard"
+		(exclude_from_sim no)
+		(at 336 204 0)
+		(effects
+			(font (size 1.6 1.6) (color 28 42 62 1) (bold yes))
+			(justify left)
+		)
+		(uuid "fa008934-c993-4e3c-b228-a3be8b01def5")
+	)
+	(text "No extra wiring. The"
+		(exclude_from_sim no)
+		(at 336 211 0)
+		(effects
+			(font (size 1.05 1.05) (color 91 108 132 1))
+			(justify left)
+		)
+		(uuid "2b416841-9019-47df-8cec-aa79b0cbcc1d")
+	)
+	(text "ESP32 hosts the page."
+		(exclude_from_sim no)
+		(at 336 217 0)
+		(effects
+			(font (size 1.05 1.05) (color 91 108 132 1))
+			(justify left)
+		)
+		(uuid "3cc41171-488e-4325-8300-0f08efe03dcc")
+	)
+	(rectangle
+		(start 28 238)
+		(end 180 285)
+		(stroke (width 0.25) (type solid) (color 120 140 165 1))
+		(fill (type color) (color 250 252 255 1))
+		(uuid "95fc0453-0232-4c91-b647-78c8d3de986f")
+	)
+	(text "POWER"
+		(exclude_from_sim no)
+		(at 34 245 0)
+		(effects
+			(font (size 1.3 1.3) (color 91 108 132 1) (bold yes))
+			(justify left)
+		)
+		(uuid "1d2d793d-9ef8-439a-bfc7-de0724f2526d")
+	)
+	(rectangle
+		(start 34 250)
+		(end 88 268)
+		(stroke (width 0.25) (type solid) (color 198 44 44 1))
+		(fill (type color) (color 255 240 240 1))
+		(uuid "f907f743-4cc2-44bb-90b4-d9ce58d619a7")
+	)
+	(text "5V 2A adapter"
+		(exclude_from_sim no)
+		(at 39 256 0)
+		(effects
+			(font (size 1.25 1.25) (color 28 42 62 1) (bold yes))
+			(justify left)
+		)
+		(uuid "98d49677-a302-4caf-8a6d-675b11e482d4")
+	)
+	(text "Main supply"
+		(exclude_from_sim no)
+		(at 39 263 0)
+		(effects
+			(font (size 1.0 1.0) (color 91 108 132 1))
+			(justify left)
+		)
+		(uuid "0f01a9aa-a335-40e4-8fb0-587c086b0013")
+	)
+	(wire
+		(pts (xy 88 259) (xy 106 259))
+		(stroke (width 0.28) (type default) (color 198 44 44 1))
+		(uuid "e0df8914-aa09-4c17-ac62-848c5112ba3b")
+	)
+	(text "5V"
+		(exclude_from_sim no)
+		(at 91 256 0)
+		(effects
+			(font (size 1.1 1.1) (color 198 44 44 1))
+			(justify left)
+		)
+		(uuid "af5164ff-cdfa-4153-81d2-f7dc2e7e0e13")
+	)
+	(rectangle
+		(start 106 250)
+		(end 174 268)
+		(stroke (width 0.25) (type solid) (color 219 132 18 1))
+		(fill (type color) (color 255 248 230 1))
+		(uuid "4d23d173-550a-4583-9a17-4514fc222c9e")
+	)
+	(text "Buck converter"
+		(exclude_from_sim no)
+		(at 111 256 0)
+		(effects
+			(font (size 1.25 1.25) (color 28 42 62 1) (bold yes))
+			(justify left)
+		)
+		(uuid "fab0e87d-4bcd-456d-bd18-3d6a793ea5d3")
+	)
+	(text "Set output to 4.0V"
+		(exclude_from_sim no)
+		(at 111 263 0)
+		(effects
+			(font (size 1.0 1.0) (color 91 108 132 1))
+			(justify left)
+		)
+		(uuid "4d777214-6c48-4827-b67a-a53c54dafea0")
+	)
+	(wire
+		(pts (xy 174 259) (xy 186 259))
+		(stroke (width 0.28) (type default) (color 198 44 44 1))
+		(uuid "748c66db-89b2-418d-a174-cb4ef8de9a94")
+	)
+	(text "4V"
+		(exclude_from_sim no)
+		(at 176 256 0)
+		(effects
+			(font (size 1.1 1.1) (color 198 44 44 1))
+			(justify left)
+		)
+		(uuid "cea92742-5e1c-463f-a5d8-5372b94cfd15")
+	)
+	(text "All grounds are tied together."
+		(exclude_from_sim no)
+		(at 34 275 0)
+		(effects
+			(font (size 1.05 1.05) (color 42 42 42 1))
+			(justify left)
+		)
+		(uuid "79be948c-5966-4ce7-bbcf-709ab2503980")
+	)
+	(text "1000uF capacitor across the SIM800L supply."
+		(exclude_from_sim no)
+		(at 34 281 0)
+		(effects
+			(font (size 1.05 1.05) (color 42 42 42 1))
+			(justify left)
+		)
+		(uuid "f5fded25-0a60-4253-bdb5-11b2cb6b36c1")
+	)
+	(rectangle
+		(start 190 238)
+		(end 320 285)
+		(stroke (width 0.25) (type solid) (color 190 154 70 1))
+		(fill (type color) (color 255 250 235 1))
+		(uuid "c8bd2ec0-fca0-419e-9a66-8630ccc3d891")
+	)
+	(text "VOLTAGE DIVIDERS"
+		(exclude_from_sim no)
+		(at 196 245 0)
+		(effects
+			(font (size 1.3 1.3) (color 190 154 70 1) (bold yes))
+			(justify left)
+		)
+		(uuid "d5011567-c372-484e-b87d-201065cf58fa")
+	)
+	(text "HC-SR04 ECHO: 1k series, 2k to GND"
+		(exclude_from_sim no)
+		(at 196 254 0)
+		(effects
+			(font (size 1.1 1.1) (color 28 42 62 1))
+			(justify left)
+		)
+		(uuid "3526e778-94de-4d55-92cc-12264a320710")
+	)
+	(text "MQ-2 AOUT: 10k series, 10k to GND"
+		(exclude_from_sim no)
+		(at 196 262 0)
+		(effects
+			(font (size 1.1 1.1) (color 28 42 62 1))
+			(justify left)
+		)
+		(uuid "949b2235-0405-4e11-93e8-1eb5d8685a41")
+	)
+	(text "SIM800L RX: 1k series, 2k to GND"
+		(exclude_from_sim no)
+		(at 196 270 0)
+		(effects
+			(font (size 1.1 1.1) (color 28 42 62 1))
+			(justify left)
+		)
+		(uuid "384a0b03-520d-4164-8d58-be109e277eef")
+	)
+	(text "See the power and divider sheet for details."
+		(exclude_from_sim no)
+		(at 196 279 0)
+		(effects
+			(font (size 1.0 1.0) (color 91 108 132 1))
+			(justify left)
+		)
+		(uuid "be59c557-6af9-474f-9698-9b6999b52a86")
+	)
+	(sheet_instances
+		(path "/" (page "1"))
+	)
+)

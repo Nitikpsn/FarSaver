@@ -1,0 +1,579 @@
+(kicad_sch
+	(version 20250114)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "488d7073-549a-4188-958e-e195f176bce4")
+	(paper "A4")
+	(title_block
+		(title "FarSaver power and voltage dividers")
+		(date "2026-12-04")
+		(rev "1.0")
+		(company "FarSaver")
+	)
+	(lib_symbols)
+	(rectangle
+		(start 8 8)
+		(end 289 202)
+		(stroke (width 0.4) (type solid) (color 120 140 165 1))
+		(fill (type color) (color 255 255 255 1))
+		(uuid "e416b9b6-24e3-4354-bc04-fe12abbdddf1")
+	)
+	(text "FarSaver power and voltage dividers"
+		(exclude_from_sim no)
+		(at 16 18 0)
+		(effects
+			(font (size 2.6 2.6) (color 28 42 62 1) (bold yes))
+			(justify left)
+		)
+		(uuid "198e4f59-a362-4deb-9589-0f8f7ad26ab7")
+	)
+	(text "How the node is powered and how the 5V signals are made safe for the ESP32"
+		(exclude_from_sim no)
+		(at 16 25 0)
+		(effects
+			(font (size 1.35 1.35) (color 91 108 132 1))
+			(justify left)
+		)
+		(uuid "e19f68f4-41e9-4737-86fb-0ab99c0a44b2")
+	)
+	(text "POWER TREE"
+		(exclude_from_sim no)
+		(at 16 38 0)
+		(effects
+			(font (size 1.2 1.2) (color 91 108 132 1) (bold yes))
+			(justify left)
+		)
+		(uuid "fd5feb7a-6a6f-4a4e-9dfb-99508bbab24b")
+	)
+	(rectangle
+		(start 16 46)
+		(end 66 76)
+		(stroke (width 0.25) (type solid) (color 198 44 44 1))
+		(fill (type color) (color 255 240 240 1))
+		(uuid "6a282726-3861-4de8-a560-dc0ffb9d11da")
+	)
+	(text "5V 2A adapter"
+		(exclude_from_sim no)
+		(at 21 54 0)
+		(effects
+			(font (size 1.4 1.4) (color 28 42 62 1) (bold yes))
+			(justify left)
+		)
+		(uuid "28c61efd-5d71-40ff-a14a-1588b2adaf53")
+	)
+	(text "Main supply"
+		(exclude_from_sim no)
+		(at 21 61 0)
+		(effects
+			(font (size 1.05 1.05) (color 91 108 132 1))
+			(justify left)
+		)
+		(uuid "571b5f44-cf51-4a88-89d7-4674b6f8f026")
+	)
+	(text "5V rail"
+		(exclude_from_sim no)
+		(at 21 69 0)
+		(effects
+			(font (size 1.2 1.2) (color 198 44 44 1) (bold yes))
+			(justify left)
+		)
+		(uuid "718e4d70-ef52-444b-a709-cc43cb4c23f8")
+	)
+	(wire
+		(pts (xy 66 58) (xy 92 58))
+		(stroke (width 0.28) (type default) (color 198 44 44 1))
+		(uuid "2516c062-de92-4178-8b37-71d308953e99")
+	)
+	(text "5V"
+		(exclude_from_sim no)
+		(at 69 55 0)
+		(effects
+			(font (size 1.1 1.1) (color 198 44 44 1))
+			(justify left)
+		)
+		(uuid "16c21a14-bf2e-46a0-95fb-9bf16f4a2829")
+	)
+	(junction
+		(at 92 58)
+		(diameter 0)
+		(color 198 44 44 1)
+		(uuid "4c666022-2aca-4337-8c00-b37e87092b6a")
+	)
+	(wire
+		(pts (xy 92 58) (xy 92 42))
+		(stroke (width 0.28) (type default) (color 198 44 44 1))
+		(uuid "aba6207e-8492-4cc9-b1c1-48159bd98980")
+	)
+	(wire
+		(pts (xy 92 42) (xy 180 42))
+		(stroke (width 0.28) (type default) (color 198 44 44 1))
+		(uuid "5d184fdc-a000-4f8e-ac7a-eee0ef522fe4")
+	)
+	(rectangle
+		(start 180 34)
+		(end 228 50)
+		(stroke (width 0.25) (type solid) (color 198 44 44 1))
+		(fill (type color) (color 255 240 240 1))
+		(uuid "27803d80-d9f4-4997-8f88-ba149f62f16c")
+	)
+	(text "ESP32 5V pin"
+		(exclude_from_sim no)
+		(at 185 42 0)
+		(effects
+			(font (size 1.1 1.1) (color 198 44 44 1) (bold yes))
+			(justify left)
+		)
+		(uuid "db74d2e7-7a51-438d-b39b-425b70aa57e8")
+	)
+	(wire
+		(pts (xy 92 58) (xy 92 92))
+		(stroke (width 0.28) (type default) (color 198 44 44 1))
+		(uuid "f6e6a9f8-ef09-47d1-8965-3e955008bc98")
+	)
+	(rectangle
+		(start 92 92)
+		(end 156 122)
+		(stroke (width 0.25) (type solid) (color 219 132 18 1))
+		(fill (type color) (color 255 248 230 1))
+		(uuid "93e72209-44b5-42ec-a35b-450838591897")
+	)
+	(text "Buck converter"
+		(exclude_from_sim no)
+		(at 97 100 0)
+		(effects
+			(font (size 1.4 1.4) (color 28 42 62 1) (bold yes))
+			(justify left)
+		)
+		(uuid "f8d428bf-6060-489a-a439-7676c5806454")
+	)
+	(text "Input 5V, output 4.0V"
+		(exclude_from_sim no)
+		(at 97 107 0)
+		(effects
+			(font (size 1.0 1.0) (color 91 108 132 1))
+			(justify left)
+		)
+		(uuid "b7072363-4032-4873-882e-2c895395253d")
+	)
+	(text "4V rail"
+		(exclude_from_sim no)
+		(at 97 115 0)
+		(effects
+			(font (size 1.2 1.2) (color 198 44 44 1) (bold yes))
+			(justify left)
+		)
+		(uuid "6b274520-bd8d-4587-ab00-a94bd9c985d4")
+	)
+	(wire
+		(pts (xy 156 107) (xy 228 107))
+		(stroke (width 0.28) (type default) (color 198 44 44 1))
+		(uuid "cb5314a1-eacb-480b-b9d7-ffb7d20c7e8c")
+	)
+	(text "4V"
+		(exclude_from_sim no)
+		(at 160 104 0)
+		(effects
+			(font (size 1.1 1.1) (color 198 44 44 1))
+			(justify left)
+		)
+		(uuid "c70edb16-4737-4e0e-bb40-d48b302966b2")
+	)
+	(rectangle
+		(start 228 86)
+		(end 284 128)
+		(stroke (width 0.25) (type solid) (color 118 68 168 1))
+		(fill (type color) (color 246 240 252 1))
+		(uuid "c520a90a-f44e-41c7-b712-549efede30e4")
+	)
+	(text "SIM800L"
+		(exclude_from_sim no)
+		(at 233 94 0)
+		(effects
+			(font (size 1.4 1.4) (color 28 42 62 1) (bold yes))
+			(justify left)
+		)
+		(uuid "39ef9e46-dd8d-4910-b357-9c9239e49a2e")
+	)
+	(text "VCC on 4V"
+		(exclude_from_sim no)
+		(at 233 101 0)
+		(effects
+			(font (size 1.0 1.0) (color 91 108 132 1))
+			(justify left)
+		)
+		(uuid "66049032-0626-435a-b044-0392fdd7f247")
+	)
+	(text "GND to common"
+		(exclude_from_sim no)
+		(at 233 108 0)
+		(effects
+			(font (size 1.0 1.0) (color 91 108 132 1))
+			(justify left)
+		)
+		(uuid "1ba35d2b-f306-4719-80f4-295ed1fbb537")
+	)
+	(text "1000uF nearby"
+		(exclude_from_sim no)
+		(at 233 115 0)
+		(effects
+			(font (size 1.0 1.0) (color 91 108 132 1))
+			(justify left)
+		)
+		(uuid "7893a372-4862-4215-811f-0ac82cebe7e5")
+	)
+	(text "2A supply minimum"
+		(exclude_from_sim no)
+		(at 233 122 0)
+		(effects
+			(font (size 1.0 1.0) (color 91 108 132 1))
+			(justify left)
+		)
+		(uuid "ebb88ba5-d74d-4981-8069-93e1d371e0c4")
+	)
+	(rectangle
+		(start 16 130)
+		(end 284 194)
+		(stroke (width 0.25) (type solid) (color 120 140 165 1))
+		(fill (type color) (color 250 252 255 1))
+		(uuid "b3be3c9e-f737-453f-8e03-228b63c8e067")
+	)
+	(text "VOLTAGE DIVIDERS"
+		(exclude_from_sim no)
+		(at 22 137 0)
+		(effects
+			(font (size 1.2 1.2) (color 91 108 132 1) (bold yes))
+			(justify left)
+		)
+		(uuid "c229eb10-3a2d-4717-9729-e81331154288")
+	)
+	(text "Each divider lowers a 5V signal to about 3.3V for the ESP32."
+		(exclude_from_sim no)
+		(at 22 144 0)
+		(effects
+			(font (size 1.05 1.05) (color 91 108 132 1))
+			(justify left)
+		)
+		(uuid "8d6fd164-94d5-4838-bf5b-f764e2544c28")
+	)
+	(text "HC-SR04 ECHO"
+		(exclude_from_sim no)
+		(at 22 155 0)
+		(effects
+			(font (size 1.25 1.25) (color 28 42 62 1) (bold yes))
+			(justify left)
+		)
+		(uuid "b65b2b9f-f495-4723-be23-9ad5fa04891d")
+	)
+	(text "1k series, 2k to GND"
+		(exclude_from_sim no)
+		(at 22 161 0)
+		(effects
+			(font (size 1.0 1.0) (color 91 108 132 1))
+			(justify left)
+		)
+		(uuid "7383d349-de66-4c03-851a-40181466b27e")
+	)
+	(wire
+		(pts (xy 22 170) (xy 36 170))
+		(stroke (width 0.28) (type default) (color 0 130 72 1))
+		(uuid "45e1d424-eaae-4a17-bf7b-94ad9d02cb95")
+	)
+	(text "5V in"
+		(exclude_from_sim no)
+		(at 22 167 0)
+		(effects
+			(font (size 0.95 0.95) (color 0 130 72 1))
+			(justify left)
+		)
+		(uuid "3df82615-6ff1-4e16-8944-368ecaafa035")
+	)
+	(rectangle
+		(start 36 165)
+		(end 56 175)
+		(stroke (width 0.25) (type solid) (color 44 82 128 1))
+		(fill (type color) (color 242 247 253 1))
+		(uuid "e054d869-ea0a-444b-9ffb-574b845e3968")
+	)
+	(text "1k"
+		(exclude_from_sim no)
+		(at 40 170 0)
+		(effects
+			(font (size 1.0 1.0) (color 28 42 62 1) (bold yes))
+			(justify left)
+		)
+		(uuid "671e36df-f70d-4ca8-b352-c59a78e76284")
+	)
+	(wire
+		(pts (xy 56 170) (xy 76 170))
+		(stroke (width 0.28) (type default) (color 0 130 72 1))
+		(uuid "89d6c89b-bc59-4062-909d-9348208b6d08")
+	)
+	(junction
+		(at 66 170)
+		(diameter 0)
+		(color 0 130 72 1)
+		(uuid "6e322f84-b9b5-4a70-a32b-4724c73c81b5")
+	)
+	(text "3.3V out"
+		(exclude_from_sim no)
+		(at 68 167 0)
+		(effects
+			(font (size 0.95 0.95) (color 0 130 72 1))
+			(justify left)
+		)
+		(uuid "1a0bc3ae-7dc3-4493-9bf9-ed17aa2579c6")
+	)
+	(wire
+		(pts (xy 66 170) (xy 66 178))
+		(stroke (width 0.28) (type default) (color 42 42 42 1))
+		(uuid "148bdcb8-6381-41df-9bed-70e290010f6e")
+	)
+	(rectangle
+		(start 58 178)
+		(end 74 186)
+		(stroke (width 0.25) (type solid) (color 44 82 128 1))
+		(fill (type color) (color 242 247 253 1))
+		(uuid "74f32082-d151-42aa-ad8d-93ff18a857c3")
+	)
+	(text "2k"
+		(exclude_from_sim no)
+		(at 61 182 0)
+		(effects
+			(font (size 0.95 0.95) (color 28 42 62 1) (bold yes))
+			(justify left)
+		)
+		(uuid "0d151574-ceb3-41f4-94af-087e96ed31ad")
+	)
+	(wire
+		(pts (xy 66 186) (xy 66 190))
+		(stroke (width 0.28) (type default) (color 42 42 42 1))
+		(uuid "d7025e83-6d27-4b0b-b135-72c6e7343cc7")
+	)
+	(text "GND"
+		(exclude_from_sim no)
+		(at 58 193 0)
+		(effects
+			(font (size 0.9 0.9) (color 42 42 42 1))
+			(justify left)
+		)
+		(uuid "119989df-24b4-44f9-81ba-07ce7dc36178")
+	)
+	(text "MQ-2 AOUT"
+		(exclude_from_sim no)
+		(at 112 155 0)
+		(effects
+			(font (size 1.25 1.25) (color 28 42 62 1) (bold yes))
+			(justify left)
+		)
+		(uuid "2576f2a3-ceb8-4594-954a-bc4d46392d74")
+	)
+	(text "10k series, 10k to GND"
+		(exclude_from_sim no)
+		(at 112 161 0)
+		(effects
+			(font (size 1.0 1.0) (color 91 108 132 1))
+			(justify left)
+		)
+		(uuid "3418b150-cecb-49e7-b193-7e2f88ebbfad")
+	)
+	(wire
+		(pts (xy 112 170) (xy 126 170))
+		(stroke (width 0.28) (type default) (color 0 130 72 1))
+		(uuid "2d965998-6151-427f-8746-dba0ca92f3bf")
+	)
+	(text "5V in"
+		(exclude_from_sim no)
+		(at 112 167 0)
+		(effects
+			(font (size 0.95 0.95) (color 0 130 72 1))
+			(justify left)
+		)
+		(uuid "2a97c370-2974-4029-8d95-b272c413e856")
+	)
+	(rectangle
+		(start 126 165)
+		(end 146 175)
+		(stroke (width 0.25) (type solid) (color 44 82 128 1))
+		(fill (type color) (color 242 247 253 1))
+		(uuid "4ed4149b-1aad-423a-99a6-10e64c4c8e4f")
+	)
+	(text "10k"
+		(exclude_from_sim no)
+		(at 130 170 0)
+		(effects
+			(font (size 0.95 0.95) (color 28 42 62 1) (bold yes))
+			(justify left)
+		)
+		(uuid "ae408fef-4d9d-4ba4-9f65-c2a34990ada8")
+	)
+	(wire
+		(pts (xy 146 170) (xy 166 170))
+		(stroke (width 0.28) (type default) (color 0 130 72 1))
+		(uuid "f9801a9a-46d5-4c81-bbed-ecee5ec05130")
+	)
+	(junction
+		(at 156 170)
+		(diameter 0)
+		(color 0 130 72 1)
+		(uuid "25438c68-eb5a-4da0-a5d1-677b551e0a7e")
+	)
+	(text "3.3V out"
+		(exclude_from_sim no)
+		(at 158 167 0)
+		(effects
+			(font (size 0.95 0.95) (color 0 130 72 1))
+			(justify left)
+		)
+		(uuid "77ee9247-9cfa-445c-9b8c-2715f2e314e8")
+	)
+	(wire
+		(pts (xy 156 170) (xy 156 178))
+		(stroke (width 0.28) (type default) (color 42 42 42 1))
+		(uuid "0841bce0-d1fe-4293-89a0-c1a6573b2f1c")
+	)
+	(rectangle
+		(start 148 178)
+		(end 164 186)
+		(stroke (width 0.25) (type solid) (color 44 82 128 1))
+		(fill (type color) (color 242 247 253 1))
+		(uuid "d7d5d424-fb90-45d8-9b9c-9d9879a4d975")
+	)
+	(text "10k"
+		(exclude_from_sim no)
+		(at 151 182 0)
+		(effects
+			(font (size 0.9 0.9) (color 28 42 62 1) (bold yes))
+			(justify left)
+		)
+		(uuid "5f35abce-9dee-4dfe-a786-59b3cc949589")
+	)
+	(wire
+		(pts (xy 156 186) (xy 156 190))
+		(stroke (width 0.28) (type default) (color 42 42 42 1))
+		(uuid "1b0f7585-7725-4a69-ba94-61766c131ce2")
+	)
+	(text "GND"
+		(exclude_from_sim no)
+		(at 148 193 0)
+		(effects
+			(font (size 0.9 0.9) (color 42 42 42 1))
+			(justify left)
+		)
+		(uuid "bccb825c-b660-4ddd-816b-9852ab7529b1")
+	)
+	(text "SIM800L RX"
+		(exclude_from_sim no)
+		(at 202 155 0)
+		(effects
+			(font (size 1.25 1.25) (color 28 42 62 1) (bold yes))
+			(justify left)
+		)
+		(uuid "3157a280-0c10-4d39-b9da-9b0230c7e661")
+	)
+	(text "1k series, 2k to GND"
+		(exclude_from_sim no)
+		(at 202 161 0)
+		(effects
+			(font (size 1.0 1.0) (color 91 108 132 1))
+			(justify left)
+		)
+		(uuid "de4e666f-e2ce-4a9e-b73b-f8b26c877922")
+	)
+	(wire
+		(pts (xy 202 170) (xy 216 170))
+		(stroke (width 0.28) (type default) (color 0 130 72 1))
+		(uuid "773b04a9-fb2a-4771-b1be-f0d79daf7218")
+	)
+	(text "3.3V in"
+		(exclude_from_sim no)
+		(at 202 167 0)
+		(effects
+			(font (size 0.95 0.95) (color 0 130 72 1))
+			(justify left)
+		)
+		(uuid "ad47a708-cf3e-402b-a7db-a2c178579ec4")
+	)
+	(rectangle
+		(start 216 165)
+		(end 236 175)
+		(stroke (width 0.25) (type solid) (color 44 82 128 1))
+		(fill (type color) (color 242 247 253 1))
+		(uuid "fdebc4a9-edf1-4508-b37d-c4c45e86cd90")
+	)
+	(text "1k"
+		(exclude_from_sim no)
+		(at 220 170 0)
+		(effects
+			(font (size 1.0 1.0) (color 28 42 62 1) (bold yes))
+			(justify left)
+		)
+		(uuid "c287821b-8683-4acc-8c88-2b436f84f86d")
+	)
+	(wire
+		(pts (xy 236 170) (xy 256 170))
+		(stroke (width 0.28) (type default) (color 0 130 72 1))
+		(uuid "e7537fc0-93e5-46f4-9887-0704c96f4649")
+	)
+	(junction
+		(at 246 170)
+		(diameter 0)
+		(color 0 130 72 1)
+		(uuid "c30211e0-d44b-416f-af63-49e31c74d6d6")
+	)
+	(text "2.8V out"
+		(exclude_from_sim no)
+		(at 248 167 0)
+		(effects
+			(font (size 0.95 0.95) (color 0 130 72 1))
+			(justify left)
+		)
+		(uuid "0b02cbf1-7b1a-468e-85db-e75a2a4634fd")
+	)
+	(wire
+		(pts (xy 246 170) (xy 246 178))
+		(stroke (width 0.28) (type default) (color 42 42 42 1))
+		(uuid "66f13c69-7544-403e-a2b9-7175ffda037a")
+	)
+	(rectangle
+		(start 238 178)
+		(end 254 186)
+		(stroke (width 0.25) (type solid) (color 44 82 128 1))
+		(fill (type color) (color 242 247 253 1))
+		(uuid "47a5ca4f-e3ca-4048-9d47-58487a12d41c")
+	)
+	(text "2k"
+		(exclude_from_sim no)
+		(at 241 182 0)
+		(effects
+			(font (size 0.95 0.95) (color 28 42 62 1) (bold yes))
+			(justify left)
+		)
+		(uuid "1ce1971e-f114-4d30-a448-8c739af72aa6")
+	)
+	(wire
+		(pts (xy 246 186) (xy 246 190))
+		(stroke (width 0.28) (type default) (color 42 42 42 1))
+		(uuid "99bb55f6-4969-452c-b042-d19967078b02")
+	)
+	(text "GND"
+		(exclude_from_sim no)
+		(at 238 193 0)
+		(effects
+			(font (size 0.9 0.9) (color 42 42 42 1))
+			(justify left)
+		)
+		(uuid "4800eb2d-81c6-4f13-a212-2823e37c47f8")
+	)
+	(text "Use 1 percent resistors where possible. Check the divider output with a multimeter before connecting the ESP32."
+		(exclude_from_sim no)
+		(at 22 200 0)
+		(effects
+			(font (size 0.95 0.95) (color 91 108 132 1))
+			(justify left)
+		)
+		(uuid "59028272-817c-4f6f-8e23-0f3ca5ffd1e4")
+	)
+	(sheet_instances
+		(path "/" (page "1"))
+	)
+)
