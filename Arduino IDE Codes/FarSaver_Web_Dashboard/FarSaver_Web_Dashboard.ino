@@ -58,122 +58,121 @@ const char INDEX_HTML[] PROGMEM = R"HTML(
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FarSaver Dashboard</title>
+<title>FarSaver</title>
 <style>
-  :root { color-scheme: dark; }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-    background: #0b1220; color: #e8eef8; padding: 20px;
-  }
-  .wrap { max-width: 920px; margin: 0 auto; }
-  header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
-  h1 { font-size: 24px; margin: 0; }
-  .sub { color: #8ea3bf; font-size: 13px; margin-top: 4px; }
-  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-right: 6px; background: #2bd47d; }
-  .banner { display: none; background: #3a1119; border: 1px solid #7d2437; color: #ffd7de; padding: 14px 16px; border-radius: 12px; margin-bottom: 18px; }
-  .banner.show { display: block; }
-  .banner strong { display: block; margin-bottom: 6px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
-  .card { background: #121b2c; border: 1px solid #233249; border-radius: 14px; padding: 16px; }
-  .card.warn { border-color: #7d2437; background: #1f1520; }
-  .label { color: #8ea3bf; font-size: 13px; }
-  .value { font-size: 28px; font-weight: 650; margin: 8px 0 4px; }
-  .unit { font-size: 14px; color: #8ea3bf; font-weight: 400; }
-  .state { font-size: 13px; color: #2bd47d; }
-  .state.bad { color: #ff6b81; }
-  footer { color: #6f819c; font-size: 12px; margin-top: 22px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+body { margin: 0; background: #ffffff; color: #1c1c1c; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.5; }
+header { border-bottom: 1px solid #dddddd; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 20px 24px; }
+.head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+h1 { font-size: 20px; margin: 0; font-weight: 600; }
+.sub { color: #666666; font-size: 13px; margin-top: 2px; }
+.status { color: #666666; font-size: 13px; white-space: nowrap; }
+main { max-width: 760px; margin: 0 auto; padding: 24px; }
+section { margin-bottom: 30px; }
+h2 { font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #555555; margin: 0 0 10px; }
+.device { color: #666666; font-size: 13px; margin-bottom: 6px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 10px 0; border-bottom: 1px solid #e4e4e4; text-align: left; vertical-align: top; }
+th { width: 42%; font-weight: 400; color: #333333; }
+.value { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 15px; }
+.state { text-align: right; color: #666666; font-size: 13px; }
+.state.bad { color: #b00020; }
+.alert { display: none; border-left: 3px solid #b00020; background: #fff5f5; padding: 12px 14px; margin-bottom: 24px; }
+.alert.show { display: block; }
+.alert h2 { color: #b00020; margin-bottom: 6px; }
+.alert ul { margin: 0; padding-left: 18px; font-size: 14px; }
+.updated { color: #777777; font-size: 12px; margin-top: 10px; }
+a { color: #0645ad; }
+footer { border-top: 1px solid #dddddd; padding-top: 14px; color: #777777; font-size: 12px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+@media (max-width: 520px) { .wrap, main { padding-left: 16px; padding-right: 16px; } .head { flex-direction: column; align-items: flex-start; gap: 6px; } th { width: 46%; } }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
+<header>
+  <div class="wrap head">
     <div>
       <h1>FarSaver</h1>
-      <div class="sub" id="device">Manhole monitoring</div>
+      <p class="sub">Smart manhole monitoring</p>
     </div>
-    <div class="sub"><span class="dot"></span><span id="link">Connected</span></div>
-  </header>
-  <div class="banner" id="banner"></div>
-  <div class="grid">
-    <div class="card" id="gasCard">
-      <div class="label">Gas</div>
-      <div class="value"><span id="gas">0</span> <span class="unit">raw</span></div>
-      <div class="state" id="gasState">Normal</div>
-    </div>
-    <div class="card" id="waterCard">
-      <div class="label">Water level</div>
-      <div class="value"><span id="water">0</span><span class="unit">%</span></div>
-      <div class="state" id="waterState">Normal</div>
-    </div>
-    <div class="card" id="tiltCard">
-      <div class="label">Cover</div>
-      <div class="value" id="tilt">Closed</div>
-      <div class="state" id="tiltState">Stable</div>
-    </div>
-    <div class="card" id="irCard">
-      <div class="label">Movement</div>
-      <div class="value" id="ir">Clear</div>
-      <div class="state" id="irState">No movement</div>
-    </div>
-    <div class="card">
-      <div class="label">Temperature</div>
-      <div class="value"><span id="temp">0</span><span class="unit"> C</span></div>
-      <div class="state">Inside manhole</div>
-    </div>
-    <div class="card">
-      <div class="label">Humidity</div>
-      <div class="value"><span id="humidity">0</span><span class="unit">%</span></div>
-      <div class="state">DHT11 reading</div>
-    </div>
+    <p class="status" id="status">Connected</p>
   </div>
+</header>
+<main>
+  <div class="alert" id="alert">
+    <h2>Attention needed</h2>
+    <ul id="alert-list"></ul>
+  </div>
+  <section>
+    <h2>Readings</h2>
+    <p class="device" id="device">FarSaver manhole node</p>
+    <table>
+      <tbody>
+        <tr><th scope="row">Gas</th><td class="value" id="gas-value">--</td><td class="state" id="gas-state">--</td></tr>
+        <tr><th scope="row">Water level</th><td class="value" id="water-value">--</td><td class="state" id="water-state">--</td></tr>
+        <tr><th scope="row">Cover</th><td class="value" id="cover-value">--</td><td class="state" id="cover-state">--</td></tr>
+        <tr><th scope="row">Movement</th><td class="value" id="motion-value">--</td><td class="state" id="motion-state">--</td></tr>
+        <tr><th scope="row">Temperature</th><td class="value" id="temp-value">--</td><td class="state" id="temp-state">--</td></tr>
+        <tr><th scope="row">Humidity</th><td class="value" id="humidity-value">--</td><td class="state" id="humidity-state">--</td></tr>
+      </tbody>
+    </table>
+    <p class="updated" id="updated">Waiting for a reading</p>
+  </section>
+  <section>
+    <h2>Location</h2>
+    <p><a id="location" href="#" target="_blank" rel="noreferrer">Open in Google Maps</a></p>
+  </section>
   <footer>
-    <span id="updated">Waiting for data</span>
-    <span>FarSaver ESP32 node</span>
+    <span>FarSaver</span>
+    <span>ESP32 manhole node</span>
   </footer>
-</div>
+</main>
 <script>
-const gasAlert = 1500;
-const waterAlert = 60;
+const GAS_ALERT = 1500;
+const WATER_ALERT = 60;
 
-function setCard(id, bad) {
-  document.getElementById(id).classList.toggle("warn", bad);
+function setRow(valueId, stateId, value, text, bad) {
+  document.getElementById(valueId).textContent = value;
+  const cell = document.getElementById(stateId);
+  cell.textContent = text;
+  cell.className = bad ? "state bad" : "state";
 }
 
 function render(d) {
-  document.getElementById("device").textContent = d.device || "Manhole monitoring";
-  document.getElementById("gas").textContent = d.gas;
-  document.getElementById("water").textContent = d.water;
-  document.getElementById("tilt").textContent = d.tilt ? "Open" : "Closed";
-  document.getElementById("ir").textContent = d.intrusion ? "Detected" : "Clear";
-  document.getElementById("temp").textContent = Number(d.temperature).toFixed(1);
-  document.getElementById("humidity").textContent = Number(d.humidity).toFixed(0);
+  const gas = Number(d.gas) || 0;
+  const water = Number(d.water) || 0;
+  const distance = Number(d.distance);
+  const temperature = Number(d.temperature) || 0;
+  const humidity = Number(d.humidity) || 0;
+  const gasAlert = Boolean(d.gasAlert);
+  const waterAlert = Boolean(d.waterAlert);
+  const tilt = Boolean(d.tilt);
+  const intrusion = Boolean(d.intrusion);
 
-  const gasBad = d.gasAlert;
-  const waterBad = d.waterAlert;
-  setCard("gasCard", gasBad);
-  setCard("waterCard", waterBad);
-  setCard("tiltCard", d.tilt);
-  setCard("irCard", d.intrusion);
+  document.getElementById("device").textContent = d.device || "FarSaver node";
+  document.getElementById("location").href = "https://maps.google.com/?q=" + d.latitude + "," + d.longitude;
 
-  document.getElementById("gasState").textContent = gasBad ? "Above threshold" : "Normal";
-  document.getElementById("gasState").className = "state" + (gasBad ? " bad" : "");
-  document.getElementById("waterState").textContent = waterBad ? "Flood risk" : "Normal";
-  document.getElementById("waterState").className = "state" + (waterBad ? " bad" : "");
-  document.getElementById("tiltState").textContent = d.tilt ? "Check the cover" : "Stable";
-  document.getElementById("tiltState").className = "state" + (d.tilt ? " bad" : "");
-  document.getElementById("irState").textContent = d.intrusion ? "Movement inside" : "No movement";
-  document.getElementById("irState").className = "state" + (d.intrusion ? " bad" : "");
+  setRow("gas-value", "gas-state", gas + " raw", gasAlert ? "High" : "Normal", gasAlert);
+  const waterText = (waterAlert ? "High" : "Normal") + (Number.isFinite(distance) && distance >= 0 ? ", " + distance.toFixed(1) + " cm" : "");
+  setRow("water-value", "water-state", Math.round(water) + "%", waterText, waterAlert);
+  setRow("cover-value", "cover-state", tilt ? "Tilted" : "Closed", tilt ? "Check" : "Stable", tilt);
+  setRow("motion-value", "motion-state", intrusion ? "Detected" : "Clear", intrusion ? "Check" : "Quiet", intrusion);
+  setRow("temp-value", "temp-state", temperature.toFixed(1) + " C", temperature > 40 ? "Warm" : "Normal", temperature > 40);
+  setRow("humidity-value", "humidity-state", Math.round(humidity) + "%", humidity > 90 ? "High" : "Normal", humidity > 90);
 
   const alerts = [];
-  if (gasBad) alerts.push("Gas level has crossed " + gasAlert + " raw.");
-  if (waterBad) alerts.push("Water level is above " + waterAlert + "%.");
-  if (d.tilt) alerts.push("The cover is tilted or open.");
-  if (d.intrusion) alerts.push("Movement detected inside the manhole.");
+  if (gasAlert) alerts.push("Gas is above " + GAS_ALERT + " raw.");
+  if (waterAlert) alerts.push("Water level is at " + Math.round(water) + "%.");
+  if (tilt) alerts.push("The cover is tilted or open.");
+  if (intrusion) alerts.push("Movement detected inside the manhole.");
 
-  const banner = document.getElementById("banner");
-  banner.innerHTML = alerts.length ? "<strong>Attention needed</strong>" + alerts.join("<br>") : "";
-  banner.classList.toggle("show", alerts.length > 0);
+  document.getElementById("alert").classList.toggle("show", alerts.length > 0);
+  const list = document.getElementById("alert-list");
+  list.replaceChildren();
+  alerts.forEach(function (text) {
+    const item = document.createElement("li");
+    item.textContent = text;
+    list.appendChild(item);
+  });
 
   document.getElementById("updated").textContent = "Updated " + new Date().toLocaleTimeString();
 }
@@ -183,9 +182,9 @@ async function refresh() {
     const response = await fetch("/data", { cache: "no-store" });
     if (!response.ok) throw new Error("bad response");
     render(await response.json());
-    document.getElementById("link").textContent = "Connected";
+    document.getElementById("status").textContent = "Connected";
   } catch (error) {
-    document.getElementById("link").textContent = "Connection lost";
+    document.getElementById("status").textContent = "Offline";
   }
 }
 

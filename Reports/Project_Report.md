@@ -100,7 +100,7 @@ Both sketches use the same pin map and threshold names. Gas is read eight times 
 
 The web sketch connects to Wi-Fi, starts mDNS at `farsaver.local`, and serves two routes.
 
-- `/` returns a small built in page with live cards.
+- `/` returns a small built in page with a live readings table.
 - `/data` returns the current reading as JSON with a CORS header.
 
 The JSON includes the device name, raw gas value, gas percentage, water percentage, distance, tilt, intrusion, temperature, humidity, location, uptime and signal strength. A `DEMO_MODE` flag replaces sensor reads with simulated values, which is useful when the hardware is not connected.
@@ -116,7 +116,7 @@ The dashboard in `Websites/dashboard` is plain HTML, CSS and JavaScript. It has 
 - Demo mode generates realistic readings without any hardware.
 - Live mode fetches `/data` from the address entered by the user.
 
-It shows six cards, an alert banner, a history graph drawn on a canvas, a location link, uptime and signal strength. The last address is saved in local storage. If the device cannot be reached, the page shows an offline state instead of stale values.
+It shows a plain table of readings, a short alert message, a location link, uptime and signal strength. The last address is saved in local storage. If the device cannot be reached, the page shows an offline state instead of stale values. The layout is intentionally simple and uses no gradients, shadows or animation.
 
 ## 10. Working
 

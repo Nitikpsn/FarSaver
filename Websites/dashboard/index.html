@@ -3,142 +3,90 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FarSaver Dashboard</title>
+  <title>FarSaver dashboard</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-mark">FS</div>
+  <header>
+    <div class="header-inner">
       <div>
         <h1>FarSaver</h1>
-        <p>Smart manhole monitoring</p>
+        <p class="subtitle">Smart manhole monitoring</p>
       </div>
-    </div>
-    <div class="top-status">
-      <span class="mode-badge" id="modeBadge">Demo mode</span>
-      <span class="connection">
-        <span class="dot" id="connectionDot"></span>
-        <span id="connectionText">Demo</span>
-      </span>
+      <p class="status" id="mode">Demo data</p>
     </div>
   </header>
 
   <main>
-    <section class="intro">
-      <div>
-        <p class="eyebrow">Manhole node</p>
-        <h2 id="deviceName">FarSaver demo node</h2>
-        <p class="intro-text">Gas, water, cover and movement readings update every few seconds. Alerts appear here as soon as a value crosses its limit.</p>
-      </div>
-      <div class="intro-meta">
-        <a id="locationLink" class="location-link" href="https://maps.google.com/?q=17.385044,78.486671" target="_blank" rel="noreferrer">Open location</a>
-        <span id="lastSeen">Waiting for the first reading</span>
-      </div>
+    <section id="alert" class="alert" hidden>
+      <h2>Attention needed</h2>
+      <ul id="alert-list"></ul>
     </section>
 
-    <section class="alert-banner" id="alertBanner">
-      <div class="alert-mark">!</div>
-      <div>
-        <h2 id="alertTitle">Attention needed</h2>
-        <ul id="alertList"></ul>
-      </div>
+    <section>
+      <h2>Readings</h2>
+      <p class="device" id="device-name">FarSaver demo node</p>
+      <table>
+        <tbody>
+          <tr>
+            <th scope="row">Gas</th>
+            <td class="value" id="gas-value">--</td>
+            <td class="state" id="gas-state">--</td>
+          </tr>
+          <tr>
+            <th scope="row">Water level</th>
+            <td class="value" id="water-value">--</td>
+            <td class="state" id="water-state">--</td>
+          </tr>
+          <tr>
+            <th scope="row">Cover</th>
+            <td class="value" id="cover-value">--</td>
+            <td class="state" id="cover-state">--</td>
+          </tr>
+          <tr>
+            <th scope="row">Movement</th>
+            <td class="value" id="motion-value">--</td>
+            <td class="state" id="motion-state">--</td>
+          </tr>
+          <tr>
+            <th scope="row">Temperature</th>
+            <td class="value" id="temp-value">--</td>
+            <td class="state" id="temp-state">--</td>
+          </tr>
+          <tr>
+            <th scope="row">Humidity</th>
+            <td class="value" id="humidity-value">--</td>
+            <td class="state" id="humidity-state">--</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="updated" id="updated">Waiting for a reading</p>
     </section>
 
-    <section class="grid">
-      <article class="card" id="gasCard">
-        <div class="card-head">
-          <span class="card-label">Gas</span>
-          <span class="pill" id="gasPill">Normal</span>
-        </div>
-        <div class="card-value"><span id="gasValue">0</span><span class="card-unit">raw</span></div>
-        <p class="card-sub" id="gasSub">MQ-2 analog reading</p>
-      </article>
-
-      <article class="card" id="waterCard">
-        <div class="card-head">
-          <span class="card-label">Water level</span>
-          <span class="pill" id="waterPill">Normal</span>
-        </div>
-        <div class="card-value"><span id="waterValue">0</span><span class="card-unit">%</span></div>
-        <p class="card-sub" id="waterSub">Distance 0 cm</p>
-      </article>
-
-      <article class="card" id="coverCard">
-        <div class="card-head">
-          <span class="card-label">Cover</span>
-          <span class="pill" id="coverPill">Stable</span>
-        </div>
-        <div class="card-value"><span id="coverValue">Closed</span></div>
-        <p class="card-sub" id="coverSub">Tilt switch reading</p>
-      </article>
-
-      <article class="card" id="motionCard">
-        <div class="card-head">
-          <span class="card-label">Movement</span>
-          <span class="pill" id="motionPill">Clear</span>
-        </div>
-        <div class="card-value"><span id="motionValue">Clear</span></div>
-        <p class="card-sub" id="motionSub">IR sensor reading</p>
-      </article>
-
-      <article class="card" id="tempCard">
-        <div class="card-head">
-          <span class="card-label">Temperature</span>
-          <span class="pill" id="tempPill">Inside</span>
-        </div>
-        <div class="card-value"><span id="tempValue">0</span><span class="card-unit">C</span></div>
-        <p class="card-sub" id="tempSub">DHT11 reading</p>
-      </article>
-
-      <article class="card" id="humidityCard">
-        <div class="card-head">
-          <span class="card-label">Humidity</span>
-          <span class="pill" id="humidityPill">Inside</span>
-        </div>
-        <div class="card-value"><span id="humidityValue">0</span><span class="card-unit">%</span></div>
-        <p class="card-sub" id="humiditySub">Relative humidity</p>
-      </article>
+    <section>
+      <h2>Location</h2>
+      <p><a id="location" href="https://maps.google.com/?q=17.385044,78.486671" target="_blank" rel="noreferrer">Open in Google Maps</a></p>
     </section>
 
-    <section class="panel chart-panel">
-      <div class="panel-head">
-        <div>
-          <h2>Recent readings</h2>
-          <p>Gas and water on a shared 0 to 100 scale</p>
+    <section>
+      <h2>Connection</h2>
+      <form id="connection-form">
+        <label for="api">ESP32 address</label>
+        <input id="api" name="api" type="text" inputmode="url" placeholder="http://192.168.1.42" autocomplete="off">
+        <div class="actions">
+          <button type="submit" class="primary">Connect</button>
+          <button type="button" id="demo-button">Use demo data</button>
         </div>
-        <div class="legend">
-          <span><i class="swatch gas"></i>Gas</span>
-          <span><i class="swatch water"></i>Water</span>
-        </div>
-      </div>
-      <div class="chart-wrap">
-        <canvas id="historyChart" height="260"></canvas>
-        <p class="chart-empty" id="chartEmpty">Collecting readings</p>
-      </div>
+      </form>
+      <p class="help" id="help">Demo data is shown until you connect to a device.</p>
+      <p class="meta" id="meta"></p>
     </section>
 
-    <section class="panel connection-panel">
-      <div class="panel-head">
-        <div>
-          <h2>Connection</h2>
-          <p>Point the dashboard at your ESP32 or keep it in demo mode.</p>
-        </div>
-      </div>
-      <div class="form-row">
-        <input id="apiInput" type="text" inputmode="url" placeholder="http://192.168.1.42" autocomplete="off">
-        <button id="connectBtn" class="button">Connect</button>
-        <button id="demoBtn" class="button secondary">Demo mode</button>
-      </div>
-      <p class="help" id="connectionHelp">Demo mode is on. The ESP32 address is printed on the serial monitor after it joins Wi-Fi.</p>
-      <p class="meta-line" id="deviceMeta">Uptime 0s | Signal 0 dBm</p>
-    </section>
+    <footer>
+      <span>FarSaver</span>
+      <span>ESP32 manhole node</span>
+    </footer>
   </main>
-
-  <footer>
-    <span>FarSaver manhole monitoring</span>
-    <span>Built with ESP32</span>
-  </footer>
 </body>
 </html>

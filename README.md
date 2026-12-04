@@ -153,13 +153,15 @@ You can also open `Websites/dashboard/index.html` directly. It starts in demo mo
 
 The standalone dashboard has:
 
-- Cards for gas, water, tilt, lid and temperature
-- A status banner that turns red when something needs attention
-- A short history graph for gas and water
-- A connection panel for the ESP32 address
+- A plain table for gas, water, cover, movement, temperature and humidity
+- A short alert message when something needs attention
+- A location link
+- A connection form for the ESP32 address
 - A demo mode so the page is useful without hardware
 
-The ESP32 also serves a simpler built-in page at `/`. That page is handy when you only have a phone and want a quick check.
+The page uses a white background, system fonts and simple borders. There are no gradients, shadows or animations.
+
+The ESP32 also serves the same simple layout at `/`. That page is handy when you only have a phone and want a quick check.
 
 ## JSON API
 
