@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560" role="img" aria-label="FarSaver system architecture">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#101c30"/>
+    </linearGradient>
+    <linearGradient id="core" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5de3c2"/>
+      <stop offset="1" stop-color="#4cc3ff"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7f97b8"/>
+    </marker>
+    <style>
+      .box { fill: #142137; stroke: #2a3d59; stroke-width: 1.5; rx: 12; }
+      .label { fill: #e8eef9; font-family: system-ui, sans-serif; font-size: 15px; font-weight: 600; }
+      .small { fill: #8ba0bd; font-family: system-ui, sans-serif; font-size: 12px; }
+      .title { fill: #e8eef9; font-family: system-ui, sans-serif; font-size: 24px; font-weight: 700; }
+      .sub { fill: #8ba0bd; font-family: system-ui, sans-serif; font-size: 13px; }
+      .wire { stroke: #7f97b8; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
+      .group { fill: none; stroke: #22314a; stroke-width: 1.2; stroke-dasharray: 5 5; rx: 14; }
+      .group-label { fill: #6f819c; font-family: system-ui, sans-serif; font-size: 11px; letter-spacing: 1.5px; }
+    </style>
+  </defs>
+
+  <rect width="1000" height="560" fill="url(#bg)"/>
+
+  <text x="40" y="52" class="title">FarSaver system architecture</text>
+  <text x="40" y="76" class="sub">Sensor node, ESP32 controller and two ways to raise an alert</text>
+
+  <rect x="30" y="110" width="230" height="360" class="group"/>
+  <text x="46" y="134" class="group-label">SENSORS</text>
+
+  <rect x="48" y="150" width="194" height="58" class="box"/>
+  <text x="66" y="176" class="label">MQ-2 gas sensor</text>
+  <text x="66" y="194" class="small">Analog output on GPIO34</text>
+
+  <rect x="48" y="220" width="194" height="58" class="box"/>
+  <text x="66" y="246" class="label">HC-SR04 ultrasonic</text>
+  <text x="66" y="264" class="small">Water level on GPIO18/19</text>
+
+  <rect x="48" y="290" width="194" height="58" class="box"/>
+  <text x="66" y="316" class="label">Tilt switch</text>
+  <text x="66" y="334" class="small">Cover position on GPIO26</text>
+
+  <rect x="48" y="360" width="194" height="58" class="box"/>
+  <text x="66" y="386" class="label">IR sensor</text>
+  <text x="66" y="404" class="small">Lid movement on GPIO27</text>
+
+  <rect x="48" y="430" width="194" height="30" class="box"/>
+  <text x="66" y="450" class="small">DHT11 on GPIO25</text>
+
+  <rect x="360" y="190" width="240" height="190" rx="16" fill="url(#core)"/>
+  <text x="410" y="238" fill="#06131a" font-family="system-ui, sans-serif" font-size="26" font-weight="800">ESP32</text>
+  <text x="398" y="268" fill="#0b2a2a" font-family="system-ui, sans-serif" font-size="13">Reads sensors, checks limits</text>
+  <text x="398" y="290" fill="#0b2a2a" font-family="system-ui, sans-serif" font-size="13">and publishes the result</text>
+  <text x="398" y="326" fill="#0b2a2a" font-family="system-ui, sans-serif" font-size="12">2 second sample rate</text>
+  <text x="398" y="346" fill="#0b2a2a" font-family="system-ui, sans-serif" font-size="12">Buzzer on GPIO15</text>
+
+  <rect x="720" y="130" width="250" height="130" class="box"/>
+  <text x="742" y="162" class="label">Wi-Fi dashboard</text>
+  <text x="742" y="184" class="small">Built in web server</text>
+  <text x="742" y="204" class="small">Live cards and JSON API</text>
+  <text x="742" y="224" class="small">Works on the local network</text>
+
+  <rect x="720" y="300" width="250" height="130" class="box"/>
+  <text x="742" y="332" class="label">SIM800L alerts</text>
+  <text x="742" y="354" class="small">SMS to a saved number</text>
+  <text x="742" y="374" class="small">10 minute cooldown per alert</text>
+  <text x="742" y="394" class="small">Works without internet</text>
+
+  <path d="M 242 179 C 290 179 310 230 360 250" class="wire"/>
+  <path d="M 242 249 C 290 249 310 260 360 270" class="wire"/>
+  <path d="M 242 319 C 290 319 310 300 360 292" class="wire"/>
+  <path d="M 242 389 C 290 389 310 330 360 312" class="wire"/>
+  <path d="M 242 445 C 300 445 320 350 360 332" class="wire"/>
+
+  <path d="M 600 235 C 660 235 680 195 720 195" class="wire"/>
+  <path d="M 600 315 C 660 315 680 365 720 365" class="wire"/>
+
+  <rect x="360" y="430" width="240" height="60" class="box"/>
+  <text x="382" y="456" class="label">Power</text>
+  <text x="382" y="475" class="small">5V adapter and 4V buck for SIM800L</text>
+
+  <path d="M 480 430 L 480 380" class="wire" marker-end="none"/>
+  <text x="492" y="414" class="small">feeds the node</text>
+</svg>
