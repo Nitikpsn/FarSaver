@@ -72,6 +72,8 @@ The HC-SR04 is mounted at the top of the manhole and points down. It measures th
 
 The MQ-2 output is a raw analog value. It is not a calibrated ppm reading. The firmware uses a configurable raw threshold, and the report recommends measuring the clean air value first and setting the threshold above it.
 
+![FarSaver wiring schematic](../docs/images/farsaver-schematic.png)
+
 ## 8. Circuit and connections
 
 The full pin table, voltage dividers and power notes are in [../docs/wiring.md](../docs/wiring.md).
@@ -85,6 +87,8 @@ The important electrical points are:
 - All grounds must be connected together.
 
 Skipping any of these will either damage the ESP32 or make the SIM800L unreliable.
+
+![FarSaver power and voltage divider schematic](../docs/images/farsaver-power.png)
 
 ## 9. Software design
 

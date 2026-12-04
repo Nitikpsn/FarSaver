@@ -53,7 +53,15 @@ FarSaver/
   Reports/
     Abstract.md
     Project_Report.md
+  hardware/
+    farsaver-wiring.kicad_sch
+    farsaver-power.kicad_sch
   docs/
+    images/
+      farsaver-schematic.png
+      farsaver-schematic.svg
+      farsaver-power.png
+      farsaver-power.svg
     wiring.md
     system-architecture.svg
   README.md
@@ -91,6 +99,18 @@ Full pin details and power notes are in [docs/wiring.md](docs/wiring.md). The sh
 | SIM800L RX from ESP32 TX | GPIO17 |
 
 The HC-SR04 echo pin outputs 5V while the ESP32 expects 3.3V, so use a voltage divider on that line. The SIM800L is the other part that needs care. It draws sudden bursts of current, so power it from a supply that can deliver at least 2A and never from the ESP32 3.3V pin.
+
+## Schematic diagrams
+
+The editable KiCad source for the full node is in [hardware/farsaver-wiring.kicad_sch](hardware/farsaver-wiring.kicad_sch). The exported image is below. Click the image or open the SVG for a version you can zoom into.
+
+[![FarSaver wiring schematic](docs/images/farsaver-schematic.png)](docs/images/farsaver-schematic.svg)
+
+The power tree and the three voltage dividers have their own sheet in [hardware/farsaver-power.kicad_sch](hardware/farsaver-power.kicad_sch).
+
+[![FarSaver power and divider schematic](docs/images/farsaver-power.png)](docs/images/farsaver-power.svg)
+
+Both files open in KiCad. The export steps are in [hardware/README.md](hardware/README.md).
 
 ## Getting started
 

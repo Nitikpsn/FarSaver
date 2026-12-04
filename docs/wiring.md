@@ -2,6 +2,16 @@
 
 This page covers the connections for the full build. The web version uses everything except the SIM800L. The GSM version uses everything except the Wi-Fi link.
 
+![FarSaver wiring schematic](images/farsaver-schematic.png)
+
+The image above comes from the editable KiCad file in [../hardware/farsaver-wiring.kicad_sch](../hardware/farsaver-wiring.kicad_sch). A larger version is available at [images/farsaver-schematic.svg](images/farsaver-schematic.svg).
+
+The power tree and the voltage dividers are on a separate sheet.
+
+![FarSaver power and divider schematic](images/farsaver-power.png)
+
+The source for that sheet is [../hardware/farsaver-power.kicad_sch](../hardware/farsaver-power.kicad_sch).
+
 ## Pin map
 
 | Module | Module pin | ESP32 pin | Notes |

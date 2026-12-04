@@ -16,3 +16,8 @@ wifi_secrets.h
 
 # Node modules if you use a local server
 node_modules/
+
+# KiCad temporary files
+*.lck
+*.kicad_prl
+~*
